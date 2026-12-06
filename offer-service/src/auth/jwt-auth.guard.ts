@@ -26,10 +26,6 @@ export class JwtAuthGuard implements CanActivate {
       request.user = await this.jwt.verifyAsync(token);
       return true;
     } catch {
-<<<<<<< HEAD
-  throw new UnauthorizedException();
-}
-=======
       throw new UnauthorizedException();
     }
   }
@@ -52,6 +48,5 @@ export class JwtAuthGuard implements CanActivate {
       }
     }
     return null;
->>>>>>> origin/feature/front-link
   }
 }
