@@ -10,6 +10,63 @@ export type Offer = {
 
 @Injectable()
 export class OffersRepository {
+  async listByDelegator(
+    delegatorId: string,
+    filters: { search?: string; status?: string; page: number; pageSize: number },
+  ) {
+    const params: unknown[] = [delegatorId];
+    let where = "WHERE o.delegator_id = $1";
+
+    if (filters.search) {
+      params.push(`%${filters.search}%`);
+      // translate() retire les accents : pas besoin d'extension PostgreSQL
+      where += ` AND translate(lower(o.name || ' ' || coalesce(o.description, '')),
+                   'àâäéèêëîïôöùûüçñ', 'aaaeeeeiioouuucn') LIKE $${params.length}`;
+    }
+    params.push(filters.status ?? null);
+    const statusIndex = params.length;
+    params.push(filters.pageSize, (filters.page - 1) * filters.pageSize);
+
+    const { rows } = await this.pool.query(
+      `SELECT *, count(*) OVER()::int AS total
+         FROM (
+           SELECT s.*,
+                  CASE WHEN s.tasks_count > 0 AND s.ended_count = s.tasks_count THEN 'finished'
+                       WHEN s.started_count > 0 THEN 'in_progress'
+                       ELSE 'waiting' END AS status
+             FROM (
+               SELECT o.id, o.name, o.description, o.min_budget, o.max_budget, o.currency, o.created_at,
+                      count(t.id)::int AS tasks_count,
+                      count(t.id) FILTER (WHERE t.status IN
+                        ('assigned','in_progress','delivered','validated','closed','disputed'))::int AS started_count,
+                      count(t.id) FILTER (WHERE t.status IN ('closed','cancelled'))::int AS ended_count,
+                      min(t.deadline) FILTER (WHERE t.status NOT IN ('closed','cancelled')) AS next_deadline,
+                      (SELECT count(*)::int FROM offer.applications a
+                         JOIN offer.tasks x ON x.id = a.task_id
+                        WHERE x.offer_id = o.id) AS applications_count
+                 FROM offer.offers o
+                 LEFT JOIN offer.tasks t ON t.offer_id = o.id
+                 ${where}
+                GROUP BY o.id
+             ) s
+         ) f
+        WHERE $${statusIndex}::text IS NULL OR f.status = $${statusIndex}::text
+        ORDER BY f.created_at DESC, f.id
+        LIMIT $${statusIndex + 1} OFFSET $${statusIndex + 2}`,
+      params,
+    );
+
+    return {
+      total: rows[0]?.total ?? 0,
+      items: rows.map((r) => ({
+        id: r.id, name: r.name, description: r.description,
+        minBudget: Number(r.min_budget), maxBudget: Number(r.max_budget),
+        currency: r.currency, createdAt: r.created_at,
+        status: r.status as string, tasksCount: r.tasks_count,
+        applicationsCount: r.applications_count, nextDeadline: r.next_deadline,
+      })),
+    };
+  }
   constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
 
   async create(input: {

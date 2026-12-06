@@ -27,7 +27,7 @@ async function bootstrap() {
       .setTitle("offer-service").setVersion("1.0").addBearerAuth().build();
     SwaggerModule.setup("api/docs", app, SwaggerModule.createDocument(app, config));
   }
-  const port = process.env.PORT ?? 3001;
+  const port = process.env.PORT ?? 3013;
 await app.listen(port);
 console.log(`Service démarré sur http://localhost:${port}/api/docs`);
 }

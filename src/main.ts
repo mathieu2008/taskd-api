@@ -12,7 +12,7 @@ async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
 
   app.enableCors({
-    origin: 'http://localhost:3002',
+    origin: 'http://localhost:3012',
     credentials: true,
   });
 
@@ -31,7 +31,7 @@ async function bootstrap(): Promise<void> {
     SwaggerModule.setup('api/docs', app, SwaggerModule.createDocument(app, document));
   }
   
-   const port = process.env.PORT ?? 3001;
+   const port = process.env.PORT ?? 3012;
 await app.listen(port);
 console.log(`Service démarré sur http://localhost:${port}/api/docs`);
 }

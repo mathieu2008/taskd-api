@@ -8,11 +8,24 @@ import { TasksController } from './tasks.controller.js';
 import { ApplicationsController } from './applications.controller.js';
 import { ApplicationsService } from './applications.service.js';
 import { ApplicationsRepository } from './applications.repository.js';
+import { SkillsController } from "./skills.controller.js";
+import { SkillsService } from "./skills.service.js";
+import { SkillsRepository } from "./skills.repository.js";
+import { OfferDetailsController } from "./offer-details.controller.js";
+import { OpenTasksController } from "./open-tasks.controller.js";
+import { OfferDetailsService } from "./offer-details.service.js";
+import { OfferDetailsRepository } from "./offer-details.repository.js";
+import { OpenTasksService } from "./open-tasks.service.js";
+import { OpenTasksRepository } from "./open-tasks.repository.js";
 
 @Module({
-  controllers: [OffersController, TasksController, ApplicationsController],
+  controllers: [OffersController, TasksController, ApplicationsController, SkillsController,
+    OfferDetailsController, OpenTasksController
+  ],
   providers: [OffersService, OffersRepository, TasksService, TasksRepository, ApplicationsService, 
-    ApplicationsRepository,
+    ApplicationsRepository, SkillsRepository, SkillsRepository, SkillsService, OfferDetailsService,
+    OfferDetailsRepository, OpenTasksService, OpenTasksRepository,
+
 
   ],
 })
