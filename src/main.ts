@@ -8,6 +8,17 @@ import type { Env } from './config/env';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
+  async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+
+  app.enableCors({
+    origin: 'http://localhost:3002',
+    credentials: true,
+  });
+
+  app.setGlobalPrefix('api/v1');
+  // ... le reste ne change pas
+}
   configureApp(app);
   const config = app.get<ConfigService<Env, true>>(ConfigService);
   // Swagger is never exposed in production (security rule).
