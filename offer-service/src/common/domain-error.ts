@@ -57,3 +57,15 @@ export class InvalidAmountError extends DomainError {
 export class NoPlacesLeftError extends DomainError {
   constructor() { super("NO_PLACES_LEFT", "Toutes les places de cette tâche sont attribuées"); }
 }
+export class NotSelectedError extends DomainError {
+  constructor() { super("APPLICATION_NOT_SELECTED", "Aucune sélection en attente pour cette candidature"); }
+}
+export class AlreadyRespondedError extends DomainError {
+  constructor() { super("ALREADY_RESPONDED", "Vous avez déjà répondu à cette sélection"); }
+}
+export class SelectionExpiredError extends DomainError {
+  constructor() { super("SELECTION_EXPIRED", "Le délai de réponse de 48 heures est dépassé"); }
+}
+export class CannotWithdrawError extends DomainError {
+  constructor() { super("CANNOT_WITHDRAW", "Cette candidature ne peut plus être retirée"); }
+}
