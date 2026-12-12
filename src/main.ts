@@ -8,18 +8,8 @@ import type { Env } from './config/env';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
-  async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-
-  app.enableCors({
-    origin: 'http://localhost:3012',
-    credentials: true,
-  });
-
-  app.setGlobalPrefix('api/v1');
-  // ... le reste ne change pas
-}
   configureApp(app);
+
   const config = app.get<ConfigService<Env, true>>(ConfigService);
   // Swagger is never exposed in production (security rule).
   if (config.get('NODE_ENV') !== 'production') {
@@ -30,10 +20,10 @@ async function bootstrap(): Promise<void> {
       .build();
     SwaggerModule.setup('api/docs', app, SwaggerModule.createDocument(app, document));
   }
-  
-   const port = process.env.PORT ?? 3012;
-await app.listen(port);
-console.log(`Service démarré sur http://localhost:${port}/api/docs`);
+
+  const port = process.env.PORT ?? 3012;
+  await app.listen(port);
+  console.log(`Service démarré sur http://localhost:${port}/api/docs`);
 }
 
 void bootstrap();

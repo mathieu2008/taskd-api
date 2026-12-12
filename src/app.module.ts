@@ -12,14 +12,13 @@ import { ProfilesModule } from './profiles/profiles.module';
   imports: [
     // The service refuses to start if a variable is missing or invalid.
     ConfigModule.forRoot({ isGlobal: true, validate: (config) => envSchema.parse(config), 
-
     }),
     DatabaseModule,
     HealthModule,
     AuthModule,
     UsersModule,
     CvModule,
-    ProfilesModule
+    ProfilesModule,
   ],
 })
 export class AppModule {}
