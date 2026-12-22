@@ -32,4 +32,4 @@ COPY package.json ./
 RUN chown -R node:node /app
 USER node
 # Si votre build produit un autre fichier (par exemple dist/src/main.js), changez-le ici.
-CMD ["node", "dist/main.js"]
+CMD ["node", "dist/src/main.js"]
