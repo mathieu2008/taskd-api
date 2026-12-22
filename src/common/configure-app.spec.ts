@@ -1,5 +1,4 @@
 import { INestApplication, ValidationError, ValidationPipe } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { describe, it, expect, vi } from 'vitest';
 import { ValidationFailedError } from './domain-error';
 import { DomainErrorFilter } from './domain-error.filter';
