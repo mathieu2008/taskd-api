@@ -137,7 +137,9 @@ describe('US-05 — Log in (HTTP)', () => {
   });
 
   it('Given a visitor without session, When the visitor asks for a profile, Then the API answers 401', async () => {
-    const response = await request(app.getHttpServer()).get('/api/v1/users/me');
+    const profilePath = '/api/v1/users/me';
+
+    const response = await request(app.getHttpServer()).get(profilePath);
 
     expect(response.status).toBe(401);
   });

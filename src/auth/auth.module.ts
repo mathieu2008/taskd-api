@@ -1,8 +1,7 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
-import { Clock, SystemClock } from '../common/clock';
-import type { Env } from '../config/env';
+import { Clock, SystemClock } from '../common/clock'
 import { UsersModule } from '../users/users.module';
 import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './jwt-auth.guard';
@@ -13,13 +12,15 @@ import { SessionTokens } from './session-tokens';
 import { SessionsController } from './sessions.controller';
 import { UsersController } from './users.controller';
 
+// @Global: the offers module uses JwtAuthGuard without importing AuthModule.
+@Global()
 @Module({
   imports: [
     UsersModule,
     JwtModule.registerAsync({
     inject: [ConfigService],
     useFactory: (c: ConfigService) => ({
-    secret: c.getOrThrow<string>("JWT_PUBLIC_KEY"),
+    secret: c.getOrThrow<string>("JWT_SECRET"),
     verifyOptions: { algorithms: ["HS256"] },
   }),
 }),

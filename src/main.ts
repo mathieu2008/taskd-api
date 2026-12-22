@@ -14,14 +14,14 @@ async function bootstrap(): Promise<void> {
   // Swagger is never exposed in production (security rule).
   if (config.get('NODE_ENV') !== 'production') {
     const document = new DocumentBuilder()
-      .setTitle('identity-service')
+      .setTitle('taskd-api')
       .setVersion('1.0')
       .addCookieAuth(SESSION_COOKIE)
       .build();
     SwaggerModule.setup('api/docs', app, SwaggerModule.createDocument(app, document));
   }
 
-  const port = process.env.PORT ?? 3012;
+  const port = process.env.PORT ?? 3024;
   await app.listen(port);
   console.log(`Service démarré sur http://localhost:${port}/api/docs`);
 }
