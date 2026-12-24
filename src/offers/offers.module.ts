@@ -18,8 +18,10 @@ import { SkillsService } from './skills.service';
 import { TasksController } from './tasks.controller';
 import { TasksRepository } from './tasks.repository';
 import { TasksService } from './tasks.service';
+import { QuizzesModule } from '../quizzes/quizzes.module';
 
 @Module({
+  imports: [QuizzesModule],
   controllers: [
     OffersController,
     TasksController,
