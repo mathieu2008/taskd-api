@@ -25,32 +25,33 @@ describe('US-23 — Quiz routes', () => {
   });
 
   it('Given a quiz error, When filtered, Then its status is sent', () => {
+   
     const status = vi.fn().mockReturnValue({ json: vi.fn() });
     const host: any = { switchToHttp: () => ({ getResponse: () => ({ status }) }) };
 
     new QuizErrorFilter().catch(notFound('Quiz'), host);
-
     expect(status).toHaveBeenCalledWith(404);
   });
 
   it('Given an expired attempt, When the job runs, Then it is finalized', async () => {
+    
     const repo: any = { expiredAttemptIds: vi.fn().mockResolvedValue(['a1']) };
     const attempts: any = { finalize: vi.fn() };
 
     await new QuizExpiryJob(repo, attempts).closeExpired();
-
     expect(attempts.finalize).toHaveBeenCalledWith('a1');
   });
 
   it('Given a database failure, When the job runs, Then it does not crash', async () => {
+    
     const repo: any = { expiredAttemptIds: vi.fn().mockRejectedValue(new Error('down')) };
-
     const result = new QuizExpiryJob(repo, {} as any).closeExpired();
 
     await expect(result).resolves.toBeUndefined();
   });
 
   it('Given the module, When loaded, Then it is defined', () => {
+   
     const module = QuizzesModule;
 
     expect(module).toBeDefined();

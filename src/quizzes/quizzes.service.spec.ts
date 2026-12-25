@@ -26,14 +26,15 @@ beforeEach(() => {
 
 describe('US-14 — Create a quiz', () => {
   it('Given the owner, When the quiz is saved, Then it is stored', async () => {
+    
     await service.save('t1', 'boss', dto);
 
     expect(repo.insertQuiz).toHaveBeenCalled();
   });
 
   it('Given two correct options, When saving, Then it fails with 400', async () => {
+    
     const bad = { questions: [{ statement: 'x', options: [{ title: 'A', isCorrect: true }, { title: 'B', isCorrect: true }] }] };
-
     const result = service.save('t1', 'boss', bad);
 
     await expect(result).rejects.toMatchObject({ status: 400 });
@@ -56,12 +57,14 @@ describe('US-14 — Create a quiz', () => {
   });
 
   it('Given an unused quiz, When deleting, Then it is removed', async () => {
+    
     await service.remove('t1', 'boss');
 
     expect(repo.deleteQuiz).toHaveBeenCalled();
   });
 
   it('Given another user, When reading the quiz, Then it fails with 403', async () => {
+   
     const result = service.get('t1', 'intrus');
 
     await expect(result).rejects.toMatchObject({ status: 403 });
@@ -76,6 +79,7 @@ describe('US-14 — Create a quiz', () => {
   });
 
   it('Given a task with a quiz, When applying directly, Then it fails', async () => {
+   
     const result = service.assertNoQuiz('t1');
 
     await expect(result).rejects.toMatchObject({ code: 'QUIZ_REQUIRED' });
@@ -84,6 +88,7 @@ describe('US-14 — Create a quiz', () => {
 
 describe('US-17 — Retake invitation', () => {
   it('Given an eligible candidate, When inviting, Then the invitation is recorded', async () => {
+    
     await service.invite('t1', 'u1', 'boss');
 
     expect(repo.invite).toHaveBeenCalledWith('t1', 'u1');

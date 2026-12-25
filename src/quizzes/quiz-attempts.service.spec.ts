@@ -33,12 +33,14 @@ beforeEach(() => {
 
 describe('US-23 — Take the quiz', () => {
   it('Given an eligible collaborator, When the quiz starts, Then the first question is returned', async () => {
+    
     const result = await service.start('t1', 'u1');
 
     expect(result).toMatchObject({ status: 'in_progress', index: 1, total: 1 });
   });
 
   it('Given an attempt in progress, When it is read, Then no correct answer is exposed', async () => {
+    
     const result = await service.state('a1', 'u1');
 
     expect(JSON.stringify(result)).not.toContain('isCorrect');
@@ -53,6 +55,7 @@ describe('US-23 — Take the quiz', () => {
   });
 
   it('Given the task owner, When starting, Then it fails with 403', async () => {
+    
     const result = service.start('t1', 'boss');
 
     await expect(result).rejects.toMatchObject({ status: 403 });
@@ -91,6 +94,7 @@ describe('US-23 — Take the quiz', () => {
   });
 
   it('Given another user, When reading the attempt, Then it fails with 403', async () => {
+    
     const result = service.state('a1', 'intrus');
 
     await expect(result).rejects.toMatchObject({ status: 403 });
@@ -106,12 +110,14 @@ describe('US-23 — Take the quiz', () => {
   });
 
   it('Given a wrong question, When answering, Then it fails', async () => {
+    
     const result = service.answer('a1', 'u1', 'autre', 'good');
 
     await expect(result).rejects.toMatchObject({ code: 'WRONG_QUESTION' });
   });
 
   it('Given an unknown option, When answering, Then it fails with 400', async () => {
+   
     const result = service.answer('a1', 'u1', 'q1', 'autre');
 
     await expect(result).rejects.toMatchObject({ status: 400 });
@@ -144,6 +150,7 @@ describe('US-23 — Take the quiz', () => {
   });
 
   it('Given a collaborator, When listing tests, Then the list is returned', async () => {
+    
     const result = await service.mine('u1');
 
     expect(result).toEqual([]);
