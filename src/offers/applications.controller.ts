@@ -1,4 +1,4 @@
-import { Body, Controller, Param, ParseUUIDPipe, Post, UseGuards, Patch, HttpCode } from "@nestjs/common";
+import { Body, Controller, Param, ParseUUIDPipe, Post, UseGuards, Patch, HttpCode, UseFilters } from "@nestjs/common";
 import { ApiBearerAuth, ApiCreatedResponse, ApiOkResponse, ApiTags } from "@nestjs/swagger";
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
@@ -7,6 +7,8 @@ import { CreateApplicationDto } from './dto/create-application.dto';
 import { ApplicationsService } from './applications.service';
 import { DecideApplicationDto } from './dto/decide-application.dto';
 import { RespondSelectionDto } from "./dto/respond-selection.dto";
+import { NoQuizGuard } from '../quizzes/quiz.guard';
+import { QuizErrorFilter } from '../quizzes/quiz.errors';
 
 @ApiTags("applications")
 @ApiBearerAuth()
@@ -17,6 +19,8 @@ export class ApplicationsController {
 
   @Post()
   @ApiCreatedResponse({ description: "Candidature envoyée" })
+  @UseGuards(NoQuizGuard)
+  @UseFilters(QuizErrorFilter)
   apply(
     @Param("taskId", ParseUUIDPipe) taskId: string,
     @Body() dto: CreateApplicationDto,

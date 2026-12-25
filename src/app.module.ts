@@ -8,11 +8,14 @@ import { HealthModule } from './health/health.module';
 import { OffersModule } from './offers/offers.module';
 import { ProfilesModule } from './profiles/profiles.module';
 import { UsersModule } from './users/users.module';
+import { QuizzesModule } from './quizzes/quizzes.module';
+import { ScheduleModule } from '@nestjs/schedule';
 
 @Module({
   imports: [
     // The service refuses to start if a variable is missing or invalid.
     ConfigModule.forRoot({ isGlobal: true, validate: (config) => envSchema.parse(config) }),
+    ScheduleModule.forRoot(),
     DatabaseModule,
     HealthModule,
     AuthModule,
@@ -20,6 +23,7 @@ import { UsersModule } from './users/users.module';
     CvModule,
     ProfilesModule,
     OffersModule,
+    QuizzesModule
   ],
 })
 export class AppModule {}
