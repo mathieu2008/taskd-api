@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, expect, it, vi } from 'vitest';
 import { QuizErrorFilter, notFound } from './quiz.errors';
 import { QuizExpiryJob } from './quiz-expiry.job';

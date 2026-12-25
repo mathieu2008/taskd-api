@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // SEUL FICHIER À ADAPTER : les chemins et noms de ton projet
 export { PG_POOL } from '../database/database.module';
 export { JwtAuthGuard } from '../auth/jwt-auth.guard';

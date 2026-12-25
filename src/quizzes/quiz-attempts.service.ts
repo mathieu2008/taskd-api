@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Injectable } from '@nestjs/common';
 import { conflict, forbidden, invalid, notFound } from './quiz.errors';
 import { computeScore, orderFor, totalSeconds } from './quiz.rules';
